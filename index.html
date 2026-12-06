@@ -168,6 +168,15 @@ section{padding:0}
 @keyframes blip{50%{opacity:.25}}
 
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cs-grid{grid-auto-rows:1fr}
+.cs-eye{font-family:var(--mono);font-size:11.5px!important;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)!important;margin-bottom:10px!important}
+.cs h4{font-size:22px;font-weight:620;line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin-bottom:18px}
+.pbo{display:grid;grid-template-columns:76px 1fr;gap:10px 14px;margin-bottom:18px;font-size:14.5px;line-height:1.55}
+.pbo dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.pbo dd{color:var(--text);margin:0}
+.pbo dd code{font-family:var(--mono);font-size:.9em}
+.pbo dd.out{color:var(--ink);font-weight:560;border-left:2px solid var(--accent-fg);padding-left:10px}
+@media (max-width:600px){.cs-grid{grid-auto-rows:auto}.pbo{grid-template-columns:1fr;gap:2px}.pbo dd{margin-bottom:10px}}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{position:relative;background:var(--card);border:1px solid var(--glass-border);border-radius:24px;padding:28px;display:flex;flex-direction:column;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--shadow-card);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:background .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease),transform .22s var(--ease)}
 .card:hover{--ty:-4px;border-color:var(--glass-border-hover);background:rgba(255,255,255,.06);box-shadow:var(--shadow-card-hover)}
@@ -445,33 +454,57 @@ footer .soc a:hover{color:var(--ink)}
 
     <section class="subsec" id="enterprise" aria-labelledby="ent-h">
     <div class="sub-head reveal">
-      <div><h3 id="ent-h">Enterprise</h3><p class="sub-kick">Databricks, Snowflake, AWS</p></div>
-      <span class="count">3 projects</span>
+      <div><h3 id="ent-h">Production Data &amp; Platform Systems</h3><p class="sub-kick">End-to-end architecture, FinOps &amp; APIs</p></div>
+      <span class="count">4 case studies</span>
     </div>
-    <div class="grid3">
-      <article class="card reveal">
-        <h3>Lakehouse pipelines</h3>
-        <p>Canada inventory and purchase-order pipelines for North America retail analytics: daily incremental loads and an idempotent two-year backfill, with zero regressions to US reporting.</p>
-        <ul class="tags"><li>PySpark</li><li>Delta Lake</li><li>Snowflake</li></ul>
+    <div class="grid2 cs-grid">
+      <article class="card cs reveal">
+        <p class="cs-eye">Retail Analytics · Fortune 500 (Nike)</p>
+        <h4>Multi-Region Lakehouse Expansion</h4>
+        <dl class="pbo">
+          <dt>Problem</dt><dd>Onboarding Canada inventory and purchase-order data into North America analytics risked breaking US reporting, and a product-master join fan-out was doubling inventory availability figures.</dd>
+          <dt>Built</dt><dd>Daily incremental pipelines and idempotent 2-year historical backfills in PySpark and SQL across Databricks and Snowflake, with isolated US/Canada write paths and automated <code>spark-expectations</code> quality gates.</dd>
+          <dt>Outcome</dt><dd class="out">Zero-regression market launch with verified inventory accuracy across R360 gold tables.</dd>
+        </dl>
+        <ul class="tags"><li>PySpark</li><li>Databricks</li><li>Snowflake</li><li>spark-expectations</li></ul>
       </article>
-      <article class="card reveal">
-        <h3>Platform cost and modernisation</h3>
-        <p class="fig">~$22K <small>saved a year</small></p>
-        <p>Databricks compute across four teams, via AWS Graviton and lower autoscale minimums. Moved 10 data products from Airflow to Workflows, retiring 15+ DAGs.</p>
-        <ul class="tags"><li>Graviton</li><li>Workflows</li><li>Airflow</li></ul>
+      <article class="card cs reveal">
+        <p class="cs-eye">Platform Modernization · Fortune 500 (Nike)</p>
+        <h4>AI-Ready Observability &amp; Cloud FinOps</h4>
+        <dl class="pbo">
+          <dt>Problem</dt><dd>High Databricks compute spend across 4 teams, brittle legacy Airflow DAGs, and silent library/startup failures slowing down incident triage.</dd>
+          <dt>Built</dt><dd>Shared Python failure-alerting framework (task decorator + uncaught-failure handler) streaming structured error payloads to Slack for an internal LLM ops agent; migrated 10 data products to Databricks Workflows (Brickflow) and shifted workloads to AWS Graviton with tuned autoscale minimums.</dd>
+          <dt>Outcome</dt><dd class="out">~$22K/year saved in compute, 15+ legacy DAGs retired, and automated triage coverage expanded from 1 to 7 data products.</dd>
+        </dl>
+        <ul class="tags"><li>LLM Ops</li><li>AWS Graviton</li><li>Brickflow</li><li>Python</li><li>FinOps</li></ul>
       </article>
-      <article class="card reveal">
-        <h3>Quality and alerting</h3>
-        <p>Row-level and aggregate checks with spark-expectations, and a shared alerting framework that sends structured failures to Slack for an LLM ops agent to triage. Coverage grew from 1 to 7 data products.</p>
-        <ul class="tags"><li>spark-expectations</li><li>Slack</li></ul>
+      <article class="card cs reveal">
+        <p class="cs-eye">Healthcare · 300K+ Members (Datavid)</p>
+        <h4>High-Throughput Healthcare APIs &amp; Data Layer</h4>
+        <dl class="pbo">
+          <dt>Problem</dt><dd>Slow query performance and strict compliance requirements across a multi-source healthcare member dataset.</dd>
+          <dt>Built</dt><dd>Streamlined Apache NiFi ingestion pipelines into MarkLogic and engineered RBAC-secured search and export REST APIs with audit logging, index tuning, caching, and Swagger documentation.</dd>
+          <dt>Outcome</dt><dd class="out">40% faster query response times and reliable, audited API releases aligned with cross-functional business specs.</dd>
+        </dl>
+        <ul class="tags"><li>REST APIs</li><li>RBAC</li><li>Apache NiFi</li><li>MarkLogic</li><li>Swagger</li></ul>
+      </article>
+      <article class="card cs reveal">
+        <p class="cs-eye">Insurance Policy &amp; Claims · ValueMomentum</p>
+        <h4>Cloud Migration Benchmarking &amp; Delivery Ownership</h4>
+        <dl class="pbo">
+          <dt>Problem</dt><dd>A growing engineering backlog, recurring BI reporting failures, and an open architectural decision on migrating Databricks SQL workloads to Snowflake.</dd>
+          <dt>Built</dt><dd>Ingestion pipelines (Auto Loader, Delta Lake), Snowflake semantic models for BI, and workload migration benchmarks—while stepping in as Offshore Lead and Product Owner to run Rally sprints and overnight incident triage.</dd>
+          <dt>Outcome</dt><dd class="out">Reduced development backlog by 30% and eliminated recurring reporting failures.</dd>
+        </dl>
+        <ul class="tags"><li>Snowflake</li><li>Azure</li><li>Product Ownership</li><li>Incident Triage</li></ul>
       </article>
     </div>
     </section>
 
     <section class="subsec" id="independent" aria-labelledby="ind-h">
     <div class="sub-head reveal">
-      <div><h3 id="ind-h">Independent</h3><p class="sub-kick">Built end to end with AI coding agents</p></div>
-      <span class="count">3 live sites</span>
+      <div><h3 id="ind-h">Full-Stack Web &amp; Client Builds</h3><p class="sub-kick">Built end to end with AI coding agents</p></div>
+      <span class="count">3 live, 2 in pipeline</span>
     </div>
     <div class="grid3">
 <article class="card reveal">
@@ -563,12 +596,12 @@ footer .soc a:hover{color:var(--ink)}
     </header>
     <ol class="tl">
       <li class="reveal">
-        <div class="when">Mar 2026 – Present</div>
+        <div class="when">Mar 2026 – Oct 2026</div>
         <div>
           <h3><span class="co">Knowledgeforce</span>Senior Data Engineer <span>· client: Nike</span></h3>
           <ul>
-            <li>North America retail analytics on Databricks (AWS), PySpark, Delta Lake, Unity Catalog and Snowflake</li>
-            <li>Cut ~$22K a year in compute and retired 15+ Airflow DAGs; shared alerting and quality checks across 7 data products</li>
+            <li>North America retail analytics, search clickstream, and marketing CRM data products on Databricks (AWS), PySpark, Delta Lake, Unity Catalog, and Snowflake.</li>
+            <li>Owned production reliability, Git-driven CI/CD for analytics views, and on-call support rotations across 4 teams.</li>
           </ul>
         </div>
       </li>
@@ -577,8 +610,8 @@ footer .soc a:hover{color:var(--ink)}
         <div>
           <h3><span class="co">ValueMomentum</span>Senior Software Engineer, Offshore Lead</h3>
           <ul>
-            <li>Insurance policy and claims platform on Databricks, Snowflake, Azure Data Lake and MarkLogic</li>
-            <li>Led the offshore team as product owner</li>
+            <li>Insurance policy and claims platform on Databricks, Snowflake, Azure Data Lake, and MarkLogic.</li>
+            <li>Led the offshore engineering and support team as Product Owner, driving Rally sprint execution and overnight incident triage.</li>
           </ul>
         </div>
       </li>
@@ -587,8 +620,8 @@ footer .soc a:hover{color:var(--ink)}
         <div>
           <h3><span class="co">Datavid</span>Consultant</h3>
           <ul>
-            <li>NiFi and MarkLogic pipelines for healthcare data</li>
-            <li>Search and export APIs on top of the MarkLogic data layer</li>
+            <li>Data ingestion and backend API engineering for a 300K+ member healthcare platform on Apache NiFi and MarkLogic.</li>
+            <li>Partnered with cross-functional teams to translate business requirements into tested, Swagger-documented REST APIs.</li>
           </ul>
         </div>
       </li>
@@ -597,7 +630,8 @@ footer .soc a:hover{color:var(--ink)}
         <div>
           <h3><span class="co">Tata Consultancy Services</span>Systems Engineer</h3>
           <ul>
-            <li>MarkLogic and JavaScript backends and REST APIs for financial portfolio data</li>
+            <li>MarkLogic and JavaScript backends and REST APIs for financial portfolio data, improving processing efficiency by 20% and interoperability by 30%.</li>
+            <li>Automated data reconciliation with UNIX scripts and served as Information Security POC for audits and BCP/DR readiness.</li>
           </ul>
         </div>
       </li>
