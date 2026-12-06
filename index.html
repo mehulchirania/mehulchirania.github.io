@@ -872,9 +872,9 @@ if(fx&&!matchMedia('(prefers-contrast:more)').matches){
   document.documentElement.classList.add('gl');
 })();
 </script>
-<dialog class="cert-dlg" id="cert-dlg" aria-label="Certificate"><img src="" alt=""><button type="button" aria-label="Close">&times;</button></dialog>
+<dialog class="cert-dlg" id="cert-dlg" aria-label="Certificate"><button type="button" aria-label="Close">&times;</button></dialog>
 <script>
-(function(){var d=document.getElementById('cert-dlg'),im=d.querySelector('img');
+(function(){var d=document.getElementById('cert-dlg'),im=document.createElement('img');d.prepend(im);
 document.querySelectorAll('.cert-zoom').forEach(function(b){var i=b.querySelector('img');if(!i){b.disabled=true;b.style.cursor='default';return}
 b.addEventListener('click',function(){var i=b.querySelector('img');if(!i)return;im.src=i.src;im.alt=i.alt;d.showModal()})});
 d.querySelector('button').addEventListener('click',function(){d.close()});
