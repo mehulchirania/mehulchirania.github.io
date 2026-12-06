@@ -273,6 +273,8 @@ footer .soc a:hover{color:var(--ink)}
 .js .card.reveal.in.settled:active{transition-duration:100ms}
 
 
+#independent{position:relative;isolation:isolate}
+#independent::before{content:"";position:absolute;left:0;right:0;top:40px;height:900px;z-index:-1;pointer-events:none;background:radial-gradient(520px 360px at 18% 30%,rgba(94,106,210,.16),transparent 70%),radial-gradient(480px 340px at 82% 55%,rgba(180,90,200,.10),transparent 70%),radial-gradient(420px 300px at 50% 90%,rgba(40,140,200,.09),transparent 70%)}
 /* chapters */
 :root{--chap-gap:120px}
 .chap{position:relative;padding:var(--chap-gap) 0;border-top:1px solid var(--line)}
@@ -687,7 +689,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){
 $$('.reveal').forEach(function(el){io.observe(el)});
 
 /* ---- heading word reveal ---- */
-$$('.eyebrow').forEach(function(h){
+$$('.eyebrow, .chap-head h2, .sub-head h3, .sub-head h4').forEach(function(h){
   var n=h.lastChild;if(!n||n.nodeType!==3)return;
   var words=n.nodeValue.trim().split(/\s+/),hl=document.createElement('span');hl.className='hl';
   words.forEach(function(w,i){
