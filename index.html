@@ -136,8 +136,6 @@ html.gl .hero-bg{display:none}
 /* sections */
 section{padding:0}
 .sec{padding:var(--sec-gap) 0 0}
-#independent{position:relative;isolation:isolate}
-#independent::before{content:"";position:absolute;left:0;right:0;top:40px;height:900px;z-index:-1;pointer-events:none;background:radial-gradient(520px 360px at 18% 30%,rgba(94,106,210,.16),transparent 70%),radial-gradient(480px 340px at 82% 55%,rgba(180,90,200,.10),transparent 70%),radial-gradient(420px 300px at 50% 90%,rgba(40,140,200,.09),transparent 70%)}
 .eyebrow{font-size:clamp(40px,6vw,72px);font-weight:650;letter-spacing:-.04em;line-height:1.02;color:var(--ink);margin-bottom:56px;display:flex;flex-direction:column;gap:14px}
 .eyebrow .kick{order:-1;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:-.005em;line-height:1.3;color:var(--muted)}
 .tag-label{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:9999px;white-space:nowrap}
@@ -249,7 +247,7 @@ section{padding:0}
 .edu{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--text)}
 .edu .ic{color:var(--muted)}
 
-.contact{padding:0 0 128px;text-align:center}
+.contact{text-align:center}
 .contact .mail{display:inline-block;min-height:44px;font-family:var(--serif);font-weight:650;font-size:clamp(26px,5.6vw,72px);color:var(--ink);letter-spacing:-.03em;border-bottom:1px solid var(--line-2);margin-bottom:32px;transition:border-color .2s,transform var(--press);overflow-wrap:anywhere}
 .contact .mail:hover{border-color:var(--accent-fg)}
 .contact .ctas{justify-content:center}
@@ -273,6 +271,40 @@ footer .soc a:hover{color:var(--ink)}
 .js .card.reveal.in:active{transform:perspective(1000px) scale(.98)}
 .js .card.reveal.in.settled{transition:opacity .3s var(--ease),transform .16s ease-out,background .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
 .js .card.reveal.in.settled:active{transition-duration:100ms}
+
+
+/* chapters */
+:root{--chap-gap:120px}
+.chap{position:relative;padding:var(--chap-gap) 0;border-top:1px solid var(--line)}
+.chap.alt{background:rgba(255,255,255,.022)}
+.chap-head{margin-bottom:64px;max-width:760px}
+.chap-idx{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--muted)}
+.chap-idx span{color:var(--ink)}
+.chap-idx i{display:block;width:32px;height:1px;background:var(--line-2)}
+.chap-head .eyebrow{margin-bottom:0}
+.chap-desc{margin-top:16px;font-size:18px;line-height:1.45;color:var(--muted);max-width:52ch}
+.subsec+.subsec{margin-top:104px}
+.sub-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sub-head h3,.sub-head h4{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.sub-head h4{font-size:clamp(22px,2.6vw,28px)}
+.sub-kick{margin-top:8px;font-size:15px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--muted);padding:5px 12px;border:1px solid var(--line-2);border-radius:9999px;white-space:nowrap}
+.sub-head--minor{margin-top:80px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk{display:flex;flex-direction:column;padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--glass-border);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.sk h3{font-size:17px;font-weight:600;letter-spacing:-.015em;margin-bottom:18px}
+.sk ul{display:flex;flex-direction:column;gap:12px}
+.sk li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--text)}
+.sk li img,.sk li .lg{width:22px;height:22px;object-fit:contain;flex:none}
+.sk li .lg{display:block}
+.sk .ico-aws{background:#ff9900;-webkit-mask:url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain.svg) center/contain no-repeat}
+.links a[aria-current=true]{color:var(--ink);background:rgba(255,255,255,.09)}
+@media (prefers-reduced-motion:reduce){.links a{transition:none}}
+@media (max-width:1000px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){:root{--chap-gap:80px}.chap-head{margin-bottom:44px}.subsec+.subsec{margin-top:72px}.sub-head--minor{margin-top:56px}}
+@media (max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}.sk{padding:20px;border-radius:20px}.chap-desc{font-size:16px}}
+@media (prefers-contrast:more){.chap.alt{background:#0c0d0e}.chap-idx,.chap-desc,.sub-kick,.count{color:#b4b9c2}.sk{background:#101113;border-color:rgba(255,255,255,.35);-webkit-backdrop-filter:none;backdrop-filter:none}.links a[aria-current=true]{background:#2a2b2e}}
+@media (prefers-reduced-transparency:reduce){.sk{-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 /* hero entrance */
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
@@ -364,7 +396,7 @@ footer .soc a:hover{color:var(--ink)}
   <div class="wrap">
     <a href="#top" class="logo" aria-label="Mehul Chirania, home">Mehul Chirania</a>
     <nav aria-label="Primary" id="primary-nav" class="links">
-      <a href="#enterprise">Work</a><a href="#experience">Experience</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-end">
       <a href="assets/Mehul_Chirania_CV.pdf" download class="btn btn-line"><i class="ic ic-dl" aria-hidden="true"></i><span>Download CV</span></a>
@@ -389,8 +421,12 @@ footer .soc a:hover{color:var(--ink)}
   <i class="cue" aria-hidden="true"></i>
 </section>
 
-<section class="sec" id="work" aria-label="Highlights">
+<section class="chap" id="overview" aria-labelledby="ov-h">
   <div class="wrap">
+    <header class="chap-head reveal">
+      <p class="chap-idx"><span>01</span> <i aria-hidden="true"></i> Overview</p>
+      <h2 class="eyebrow" id="ov-h">Highlights</h2>
+    </header>
     <ul class="proof reveal" aria-label="Proof points">
       <li><span class="k">Enterprise</span><b data-count="8" data-suffix="+">8+</b><span>years in data engineering</span><svg class="spark" viewBox="0 0 132 64" aria-hidden="true" focusable="false"><rect class="bar" x="0" y="0" width="12" height="64" rx="3" style="--h:.45;--b:0"/><rect class="bar" x="17" y="0" width="12" height="64" rx="3" style="--h:.7;--b:1"/><rect class="bar" x="34" y="0" width="12" height="64" rx="3" style="--h:.55;--b:2"/><rect class="bar" x="51" y="0" width="12" height="64" rx="3" style="--h:.9;--b:3"/><rect class="bar" x="68" y="0" width="12" height="64" rx="3" style="--h:.65;--b:4"/><rect class="bar" x="85" y="0" width="12" height="64" rx="3" style="--h:1;--b:5"/><rect class="bar" x="102" y="0" width="12" height="64" rx="3" style="--h:.75;--b:6"/><rect class="bar" x="119" y="0" width="12" height="64" rx="3" style="--h:.95;--b:7"/></svg></li>
       <li><span class="k">Independent</span><b data-count="3" data-suffix="">3</b><span>live business websites, launched solo</span><svg class="spark" viewBox="0 0 132 64" aria-hidden="true" focusable="false"><path class="ar" d="M2 56 L24 44 L46 48 L68 28 L90 32 L112 12 L130 8 L130 64 L2 64Z"/><path class="ln" pathLength="1" d="M2 56 L24 44 L46 48 L68 28 L90 32 L112 12 L130 8"/><circle class="hd" cx="130" cy="8" r="3.5"/></svg></li>
@@ -398,9 +434,18 @@ footer .soc a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section class="sec" id="enterprise" aria-labelledby="ent-h">
+<section class="chap alt" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    <h2 class="eyebrow reveal" id="ent-h"><span class="kick">Databricks, Snowflake, AWS</span>Enterprise</h2>
+    <header class="chap-head reveal">
+      <p class="chap-idx"><span>02</span> <i aria-hidden="true"></i> Work</p>
+      <h2 class="eyebrow" id="work-h">Work</h2>
+    </header>
+
+    <section class="subsec" id="enterprise" aria-labelledby="ent-h">
+    <div class="sub-head reveal">
+      <div><h3 id="ent-h">Enterprise</h3><p class="sub-kick">Databricks, Snowflake, AWS</p></div>
+      <span class="count">3 projects</span>
+    </div>
     <div class="grid3">
       <article class="card reveal">
         <h3>Lakehouse pipelines</h3>
@@ -419,12 +464,13 @@ footer .soc a:hover{color:var(--ink)}
         <ul class="tags"><li>spark-expectations</li><li>Slack</li></ul>
       </article>
     </div>
-  </div>
-</section>
+    </section>
 
-<section class="sec" id="independent" aria-labelledby="ind-h">
-  <div class="wrap">
-    <h2 class="eyebrow reveal" id="ind-h"><span class="kick">Built end to end with AI coding agents</span>Independent</h2>
+    <section class="subsec" id="independent" aria-labelledby="ind-h">
+    <div class="sub-head reveal">
+      <div><h3 id="ind-h">Independent</h3><p class="sub-kick">Built end to end with AI coding agents</p></div>
+      <span class="count">3 live sites</span>
+    </div>
     <div class="grid3">
 <article class="card reveal">
             <div class="win">
@@ -469,7 +515,10 @@ footer .soc a:hover{color:var(--ink)}
             <a class="visit" href="https://mindpowersolutions.in" target="_blank" rel="noopener">mindpowersolutions.in <i class="ic ic-out" aria-hidden="true"></i></a>
           </article>
     </div>
-    <h2 class="eyebrow reveal" style="margin-top:96px"><span class="kick">Pending owner confirmation</span>Pipeline</h2>
+    <div class="sub-head sub-head--minor reveal">
+      <div><h4 id="pipe-h">Pipeline</h4><p class="sub-kick">Pending owner confirmation</p></div>
+      <span class="count">2 in pipeline</span>
+    </div>
     <div class="grid2">
 <article class="card reveal">
             <div class="win">
@@ -500,12 +549,16 @@ footer .soc a:hover{color:var(--ink)}
             <a class="visit" href="https://golchhashree.vercel.app" target="_blank" rel="noopener">golchhashree.vercel.app <i class="ic ic-out" aria-hidden="true"></i></a>
           </article>
     </div>
+    </section>
   </div>
 </section>
 
-<section id="experience" class="sec" aria-labelledby="exp-h">
+<section id="experience" class="chap" aria-labelledby="exp-h">
   <div class="wrap">
-    <h2 class="eyebrow reveal" id="exp-h">Experience</h2>
+    <header class="chap-head reveal">
+      <p class="chap-idx"><span>03</span> <i aria-hidden="true"></i> Experience</p>
+      <h2 class="eyebrow" id="exp-h">Experience</h2>
+    </header>
     <ol class="tl">
       <li class="reveal">
         <div class="when">Mar 2026 – Present</div>
@@ -550,9 +603,31 @@ footer .soc a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="certs" class="sec" aria-labelledby="cert-h">
+<section id="skills" class="chap alt" aria-labelledby="sk-h">
   <div class="wrap">
-    <h2 class="eyebrow reveal" id="cert-h">Certifications</h2>
+    <header class="chap-head reveal">
+      <p class="chap-idx"><span>04</span> <i aria-hidden="true"></i> Skills</p>
+      <h2 class="eyebrow" id="sk-h">Skills</h2>
+      <p class="chap-desc">Technologies I work with</p>
+    </header>
+    <div class="skills">
+      <article class="sk reveal"><h3>Data platforms</h3><ul><li><img src="https://cdn.simpleicons.org/databricks" alt="" width="22" height="22" loading="lazy"><span>Databricks</span></li><li><img src="https://cdn.simpleicons.org/snowflake" alt="" width="22" height="22" loading="lazy"><span>Snowflake</span></li><li><img src="https://avatars.githubusercontent.com/u/49767398?s=64" alt="" style="border-radius:5px" width="22" height="22" loading="lazy"><span>Delta Lake</span></li></ul></article>
+      <article class="sk reveal"><h3>Processing and streaming</h3><ul><li><img src="https://cdn.simpleicons.org/apachespark" alt="" width="22" height="22" loading="lazy"><span>Apache Spark</span></li><li><img src="https://cdn.simpleicons.org/apachekafka/ffffff" alt="" width="22" height="22" loading="lazy"><span>Kafka</span></li><li><img src="https://cdn.simpleicons.org/apachenifi" alt="" width="22" height="22" loading="lazy"><span>NiFi</span></li><li><img src="https://api.iconify.design/logos/airflow-icon.svg" alt="" width="22" height="22" loading="lazy"><span>Airflow</span></li></ul></article>
+      <article class="sk reveal"><h3>Cloud</h3><ul><li><span class="lg ico-aws" aria-hidden="true"></span><span>AWS</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azure/azure-original.svg" alt="" width="22" height="22" loading="lazy"><span>Azure</span></li></ul></article>
+      <article class="sk reveal"><h3>Databases</h3><ul><li><img src="https://api.iconify.design/devicon/azuresqldatabase.svg" alt="" width="22" height="22" loading="lazy"><span>SQL</span></li><li><img src="https://avatars.githubusercontent.com/u/189902?s=64" alt="" style="border-radius:5px" width="22" height="22" loading="lazy"><span>MarkLogic</span></li><li><img src="https://cdn.simpleicons.org/neo4j" alt="" width="22" height="22" loading="lazy"><span>Neo4j</span></li></ul></article>
+      <article class="sk reveal"><h3>Languages</h3><ul><li><img src="https://cdn.simpleicons.org/python" alt="" width="22" height="22" loading="lazy"><span>Python</span></li><li><img src="https://cdn.simpleicons.org/javascript" alt="" width="22" height="22" loading="lazy"><span>JavaScript</span></li></ul></article>
+      <article class="sk reveal"><h3>Analytics</h3><ul><li><img src="https://api.iconify.design/logos/microsoft-power-bi.svg" alt="" width="22" height="22" loading="lazy"><span>Power BI</span></li></ul></article>
+      <article class="sk reveal"><h3>Engineering practice</h3><ul><li><img src="https://cdn.simpleicons.org/git" alt="" width="22" height="22" loading="lazy"><span>Git</span></li><li><img src="https://cdn.simpleicons.org/github/ffffff" alt="" width="22" height="22" loading="lazy"><span>GitHub</span></li><li><img src="https://cdn.simpleicons.org/jenkins" alt="" width="22" height="22" loading="lazy"><span>Jenkins</span></li><li><img src="https://cdn.simpleicons.org/pytest" alt="" width="22" height="22" loading="lazy"><span>pytest</span></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="chap" aria-labelledby="cert-h">
+  <div class="wrap">
+    <header class="chap-head reveal">
+      <p class="chap-idx"><span>05</span> <i aria-hidden="true"></i> Certifications</p>
+      <h2 class="eyebrow" id="cert-h">Certifications</h2>
+    </header>
     <ul class="certs">
       <li class="cert reveal"><button type="button" class="cert-img cert-zoom" aria-label="View certificate">Certificate image<img src="assets/certs/databricks-data-engineer-associate.jpg" alt="Databricks Certified Data Engineer Associate certificate" loading="lazy" onerror="this.remove()"></button><div class="cert-meta"><b>Databricks</b><span>Data Engineer Associate</span><span>Jul 2025</span><a class="verify" href="https://credentials.databricks.com/fa662a97-2f48-4536-8cfb-2a9e3f2de8d3#acc.Wf8tPDRB" target="_blank" rel="noopener">Verify <i class="ic ic-out" aria-hidden="true"></i></a></div></li>
       <li class="cert reveal"><button type="button" class="cert-img cert-zoom" aria-label="View certificate">Certificate image<img src="assets/certs/snowflake-snowpro-core.jpg" alt="Snowflake SnowPro Core certificate" loading="lazy" onerror="this.remove()"></button><div class="cert-meta"><b>Snowflake</b><span>SnowPro Core</span><span>Sep 2025</span><a class="verify" href="https://achieve.snowflake.com/1527c8f2-08b9-4f2c-9095-87ad4d0d26c8#acc.ZTUFJmwc" target="_blank" rel="noopener">Verify <i class="ic ic-out" aria-hidden="true"></i></a></div></li>
@@ -564,13 +639,19 @@ footer .soc a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="contact" class="sec" aria-label="Contact">
-  <div class="wrap contact">
+<section id="contact" class="chap alt" aria-labelledby="ct-h">
+  <div class="wrap">
+    <header class="chap-head reveal">
+      <p class="chap-idx"><span>06</span> <i aria-hidden="true"></i> Contact</p>
+      <h2 class="eyebrow" id="ct-h">Contact</h2>
+    </header>
+    <div class="contact">
     <a class="mail reveal" href="mailto:mehulchirania@gmail.com">mehulchirania@gmail.com</a>
     <div class="ctas reveal">
       <a href="mailto:mehulchirania@gmail.com" class="btn btn-dark"><i class="ic ic-mail" aria-hidden="true"></i>Email me</a>
       <a href="https://www.linkedin.com/in/mehul-chirania" target="_blank" rel="noopener" class="btn btn-line"><i class="ic ic-in" aria-hidden="true"></i>LinkedIn</a>
       <a href="https://github.com/mehulchirania" target="_blank" rel="noopener" class="btn btn-line"><i class="ic ic-gh" aria-hidden="true"></i>GitHub</a>
+    </div>
     </div>
   </div>
 </section>
@@ -615,6 +696,16 @@ $$('.eyebrow').forEach(function(h){
   });
   h.replaceChild(hl,n);
 });
+
+/* ---- nav: highlight the chapter in view ---- */
+var navLinks=$$('#primary-nav a'),navMap={};
+navLinks.forEach(function(a){navMap[a.getAttribute('href').slice(1)]=a});
+function setActive(id){navLinks.forEach(function(a){if(a===navMap[id])a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+var nio=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)setActive(e.target.id);
+  else if(navMap[e.target.id]&&navMap[e.target.id].getAttribute('aria-current')==='true')setActive('');
+})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(navMap).forEach(function(id){var el=document.getElementById(id);if(el)nio.observe(el)});
 
 /* ---- hero tile stagger index ---- */
 $$('.tile').forEach(function(t,i){t.style.setProperty('--t',i)});
