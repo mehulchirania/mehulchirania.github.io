@@ -124,7 +124,7 @@ h1 em{font-style:normal}
 .hero-bg .o3{width:520px;height:520px;left:50%;bottom:-18%;margin-left:-260px;background:radial-gradient(circle,rgba(20,200,190,.24),transparent 68%)}
 .hero-gl{position:absolute;inset:0;z-index:-2;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .hero-gl canvas{display:block;width:100%;height:100%}
-.hero-vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 58% 52% at 50% 46%,rgba(8,9,10,.74),rgba(8,9,10,.38) 55%,transparent 82%),linear-gradient(transparent 82%,var(--bg))}
+.hero-vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 50% at 50% 50%,rgba(8,9,10,.86),rgba(8,9,10,.55) 50%,transparent 80%),linear-gradient(transparent 82%,var(--bg))}
 html.gl .hero-bg{display:none}
 .hero-bg .spot{width:560px;height:560px;left:50%;top:60px;margin-left:-280px;filter:blur(30px);background:radial-gradient(circle,rgba(255,255,255,.09),transparent 65%)}
 .cue{margin:40px auto 0;display:block;width:1px;height:48px;background:linear-gradient(var(--line-2),transparent)}
@@ -233,6 +233,17 @@ section{padding:0}
 .cert-link{display:block;color:inherit;height:100%}
 .cert:has(.cert-link):hover{border-color:var(--glass-border-hover);background:rgba(255,255,255,.06);box-shadow:var(--shadow-card-hover);transform:translateY(-4px)}
 .cert:has(.cert-link):active{transform:scale(.98);transition-duration:100ms}
+.cert-zoom{width:100%;border:0;border-bottom:1px dashed var(--line-2);font:inherit;font-family:var(--mono);font-size:11.5px;color:var(--muted);cursor:zoom-in}
+.cert:has(.cert-zoom img):hover{border-color:var(--glass-border-hover);background:rgba(255,255,255,.06);box-shadow:var(--shadow-card-hover);transform:translateY(-4px)}
+.cert-zoom:active{transform:scale(.98);transition:transform 100ms var(--ease)}
+.cert-dlg{margin:auto;padding:0;border:1px solid var(--glass-border);border-radius:20px;background:#111214;max-width:min(92vw,1100px);max-height:90vh;overflow:visible;box-shadow:0 40px 120px -20px rgba(0,0,0,.8);opacity:0;transform:scale(.96);transition:opacity .28s var(--ease),transform .28s var(--ease),overlay .28s allow-discrete,display .28s allow-discrete}
+.cert-dlg[open]{opacity:1;transform:none}
+@starting-style{.cert-dlg[open]{opacity:0;transform:scale(.96)}}
+.cert-dlg::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cert-dlg img{display:block;max-width:min(92vw,1100px);max-height:calc(90vh - 2px);width:auto;height:auto;border-radius:19px}
+.cert-dlg button{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--glass-border);background:#1c1d20;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+@media (max-width:600px){.cert-dlg button{top:8px;right:8px}}
+@media (prefers-reduced-motion:reduce){.cert-dlg{transition:opacity .15s}}
 .verify{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-style:normal;font-size:13px;font-weight:510;color:var(--accent-fg)}
 .verify .ic{width:13px;height:13px}
 .edu{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--text)}
@@ -543,11 +554,11 @@ footer .soc a:hover{color:var(--ink)}
   <div class="wrap">
     <h2 class="eyebrow reveal" id="cert-h">Certifications</h2>
     <ul class="certs">
-      <li class="cert reveal"><a class="cert-link" href="https://credentials.databricks.com/fa662a97-2f48-4536-8cfb-2a9e3f2de8d3#acc.Wf8tPDRB" target="_blank" rel="noopener" aria-label="Verify credential"><div class="cert-img">Certificate image<img src="assets/certs/databricks-data-engineer-associate.jpg" alt="Databricks Certified Data Engineer Associate certificate" loading="lazy" onerror="this.remove()"></div><div class="cert-meta"><b>Databricks</b><span>Data Engineer Associate</span><span>Jul 2025</span><em class="verify">Verify <i class="ic ic-out" aria-hidden="true"></i></em></div></a></li>
-      <li class="cert reveal"><a class="cert-link" href="https://achieve.snowflake.com/1527c8f2-08b9-4f2c-9095-87ad4d0d26c8#acc.ZTUFJmwc" target="_blank" rel="noopener" aria-label="Verify credential"><div class="cert-img">Certificate image<img src="assets/certs/snowflake-snowpro-core.jpg" alt="Snowflake SnowPro Core certificate" loading="lazy" onerror="this.remove()"></div><div class="cert-meta"><b>Snowflake</b><span>SnowPro Core</span><span>Sep 2025</span><em class="verify">Verify <i class="ic ic-out" aria-hidden="true"></i></em></div></a></li>
-      <li class="cert reveal"><a class="cert-link" href="https://learn.microsoft.com/en-us/users/mehulchirania-5056/credentials/2ff8e7feedf1f91d" target="_blank" rel="noopener" aria-label="Verify credential"><div class="cert-img">Certificate image<img src="assets/certs/azure-az-900.jpg" alt="Microsoft Azure AZ-900 certificate" loading="lazy" onerror="this.remove()"></div><div class="cert-meta"><b>Microsoft</b><span>Azure Fundamentals AZ-900</span><span>Jul 2025</span><em class="verify">Verify <i class="ic ic-out" aria-hidden="true"></i></em></div></a></li>
-      <li class="cert reveal"><a class="cert-link" href="https://graphacademy.neo4j.com/c/6298e1f4-4568-4893-9902-36266aae4a34" target="_blank" rel="noopener" aria-label="Verify credential"><div class="cert-img">Certificate image<img src="assets/certs/neo4j-certified-professional.jpg" alt="Neo4j Certified Professional certificate" loading="lazy" onerror="this.remove()"></div><div class="cert-meta"><b>Neo4j</b><span>Certified Professional</span><span>Jul 2025</span><em class="verify">Verify <i class="ic ic-out" aria-hidden="true"></i></em></div></a></li>
-      <li class="cert reveal"><div class="cert-img">Certificate image<img src="assets/certs/marklogic-certified-developer.jpg" alt="MarkLogic Certified Developer certificate" loading="lazy" onerror="this.remove()"></div><div class="cert-meta"><b>MarkLogic</b><span>Certified Developer, Version 12</span><span>Apr 2026</span></div></li>
+      <li class="cert reveal"><button type="button" class="cert-img cert-zoom" aria-label="View certificate">Certificate image<img src="assets/certs/databricks-data-engineer-associate.jpg" alt="Databricks Certified Data Engineer Associate certificate" loading="lazy" onerror="this.remove()"></button><div class="cert-meta"><b>Databricks</b><span>Data Engineer Associate</span><span>Jul 2025</span><a class="verify" href="https://credentials.databricks.com/fa662a97-2f48-4536-8cfb-2a9e3f2de8d3#acc.Wf8tPDRB" target="_blank" rel="noopener">Verify <i class="ic ic-out" aria-hidden="true"></i></a></div></li>
+      <li class="cert reveal"><button type="button" class="cert-img cert-zoom" aria-label="View certificate">Certificate image<img src="assets/certs/snowflake-snowpro-core.jpg" alt="Snowflake SnowPro Core certificate" loading="lazy" onerror="this.remove()"></button><div class="cert-meta"><b>Snowflake</b><span>SnowPro Core</span><span>Sep 2025</span><a class="verify" href="https://achieve.snowflake.com/1527c8f2-08b9-4f2c-9095-87ad4d0d26c8#acc.ZTUFJmwc" target="_blank" rel="noopener">Verify <i class="ic ic-out" aria-hidden="true"></i></a></div></li>
+      <li class="cert reveal"><button type="button" class="cert-img cert-zoom" aria-label="View certificate">Certificate image<img src="assets/certs/azure-az-900.jpg" alt="Microsoft Azure AZ-900 certificate" loading="lazy" onerror="this.remove()"></button><div class="cert-meta"><b>Microsoft</b><span>Azure Fundamentals AZ-900</span><span>Jul 2025</span><a class="verify" href="https://learn.microsoft.com/en-us/users/mehulchirania-5056/credentials/2ff8e7feedf1f91d" target="_blank" rel="noopener">Verify <i class="ic ic-out" aria-hidden="true"></i></a></div></li>
+      <li class="cert reveal"><button type="button" class="cert-img cert-zoom" aria-label="View certificate">Certificate image<img src="assets/certs/neo4j-certified-professional.jpg" alt="Neo4j Certified Professional certificate" loading="lazy" onerror="this.remove()"></button><div class="cert-meta"><b>Neo4j</b><span>Certified Professional</span><span>Jul 2025</span><a class="verify" href="https://graphacademy.neo4j.com/c/6298e1f4-4568-4893-9902-36266aae4a34" target="_blank" rel="noopener">Verify <i class="ic ic-out" aria-hidden="true"></i></a></div></li>
+      <li class="cert reveal"><button type="button" class="cert-img cert-zoom" aria-label="View certificate">Certificate image<img src="assets/certs/marklogic-certified-developer.jpg" alt="MarkLogic Certified Developer certificate" loading="lazy" onerror="this.remove()"></button><div class="cert-meta"><b>MarkLogic</b><span>Certified Developer, Version 12</span><span>Apr 2026</span></div></li>
     </ul>
     <p class="edu reveal"><i class="ic ic-cap" aria-hidden="true"></i>B.Tech, Vellore Institute of Technology (VIT) &middot; 2014 to 2018</p>
   </div>
@@ -748,7 +759,7 @@ if(fx&&!matchMedia('(prefers-contrast:more)').matches){
 
   var uni={uTime:{value:0},uM:{value:new THREE.Vector3(0,0,99)},uMA:{value:0},
     uS:{value:[new THREE.Vector4(0,0,0,-1),new THREE.Vector4(0,0,0,-1),new THREE.Vector4(0,0,0,-1)]},
-    uScale:{value:600},uLine:{value:.38}};
+    uScale:{value:600},uLine:{value:.38},uCap:{value:7}};
   var chunk='uniform float uTime;uniform vec3 uM;uniform float uMA;uniform vec4 uS[3];'+
   'vec3 disp(vec3 p0,out float g){vec3 p=p0;g=0.;vec3 d=p0-uM;float l=length(d);float f=uMA*smoothstep(1.3,0.,l);'+
   'if(l>1e-4)p+=d/l*f*.7;g+=f*.7;'+
@@ -762,10 +773,10 @@ if(fx&&!matchMedia('(prefers-contrast:more)').matches){
     fragmentShader:'uniform float uLine;varying vec3 vC;varying float vG;varying float vD;void main(){gl_FragColor=vec4(vC*(uLine+vG*.35)*vD,1.);}'});
   mk(lg,lm,new THREE.LineSegments(lg,lm));
 
-  var ptV=chunk+'uniform float uScale;attribute vec3 aColor;attribute float aSize;attribute float aPh;varying vec3 vC;varying float vA;'+
+  var ptV=chunk+'uniform float uScale;uniform float uCap;attribute vec3 aColor;attribute float aSize;attribute float aPh;varying vec3 vC;varying float vA;'+
     'void main(){float g;vec3 p=disp(position,g);vec4 mv=modelViewMatrix*vec4(p,1.);'+
     'float tw=.72+.28*sin(uTime*1.6+aPh);float depth=mix(1.,.35,smoothstep(6.,12.5,-mv.z));'+
-    'vC=aColor;vA=tw*depth*(1.+g*1.2);gl_PointSize=aSize*(1.+g*.8)*uScale/-mv.z;gl_Position=projectionMatrix*mv;}';
+    'vC=aColor;vA=tw*depth*(1.+g*1.2);gl_PointSize=min(aSize*(1.+g*.8)*uScale/-mv.z,uCap);gl_Position=projectionMatrix*mv;}';
   var ptF='varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);a*=a;float core=smoothstep(.16,0.,d);gl_FragColor=vec4((vC*a*1.5+vec3(core*.8))*vA,1.);}';
   var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(P,3));pg.setAttribute('aColor',new THREE.BufferAttribute(C,3));
   pg.setAttribute('aSize',new THREE.BufferAttribute(S,1));pg.setAttribute('aPh',new THREE.BufferAttribute(PH,1));
@@ -783,19 +794,19 @@ if(fx&&!matchMedia('(prefers-contrast:more)').matches){
   }
   for(var n=0;n<NP;n++){pk.push({a:0,b:0,t:rnd(),sp:.35+rnd()*.5});assign(n)}
   var pcol=new Float32Array(PV*3);
-  for(var n=0;n<NP;n++)for(var t=0;t<TR;t++){var v=n*TR+t,c=pal[n%3];for(var k=0;k<3;k++)pcol[v*3+k]=c[k]*.5+.5;psz[v]=t===0?.16:.16*(1-t*.22);pphase[v]=t*.07}
+  for(var n=0;n<NP;n++)for(var t=0;t<TR;t++){var v=n*TR+t,c=pal[n%3];for(var k=0;k<3;k++)pcol[v*3+k]=c[k]*.5+.5;psz[v]=t===0?.09:.09*(1-t*.25);pphase[v]=t*.07}
   var kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.BufferAttribute(pa,3));kg.setAttribute('aB',new THREE.BufferAttribute(pb,3));
   kg.setAttribute('aT',new THREE.BufferAttribute(pt,1));kg.setAttribute('aColor',new THREE.BufferAttribute(pcol,3));kg.setAttribute('aSize',new THREE.BufferAttribute(psz,1));
   var km=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor,
-    vertexShader:chunk+'uniform float uScale;attribute vec3 aB;attribute float aT;attribute vec3 aColor;attribute float aSize;varying vec3 vC;varying float vA;'+
+    vertexShader:chunk+'uniform float uScale;uniform float uCap;attribute vec3 aB;attribute float aT;attribute vec3 aColor;attribute float aSize;varying vec3 vC;varying float vA;'+
       'void main(){vec3 p0=mix(position,aB,aT);float g;vec3 p=disp(p0,g);vec4 mv=modelViewMatrix*vec4(p,1.);vC=aColor;'+
-      'vA=(1.+g)*mix(1.,.4,smoothstep(6.,12.5,-mv.z))*smoothstep(0.,.08,aT)*smoothstep(1.,.92,aT);gl_PointSize=aSize*uScale/-mv.z;gl_Position=projectionMatrix*mv;}',
+      'vA=(1.+g)*mix(1.,.4,smoothstep(6.,12.5,-mv.z))*smoothstep(0.,.08,aT)*smoothstep(1.,.92,aT);gl_PointSize=min(aSize*uScale/-mv.z,uCap*.8);gl_Position=projectionMatrix*mv;}',
     fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d);a*=a;gl_FragColor=vec4((vC*a*1.6+vec3(smoothstep(.2,0.,d)))*vA,1.);}'});
   mk(kg,km,new THREE.Points(kg,km));
   function stepPackets(dt){
     for(var n=0;n<NP;n++){var p=pk[n];p.t+=dt*p.sp;
       if(p.t>=1){p.t=0;assign(n,p.b);kg.attributes.position.needsUpdate=true;kg.attributes.aB.needsUpdate=true}
-      for(var t=0;t<TR;t++)pt[n*TR+t]=Math.max(0,Math.min(1,p.t-t*.06));}
+      for(var t=0;t<TR;t++)pt[n*TR+t]=Math.max(0,Math.min(1,p.t-t*.025));}
     kg.attributes.aT.needsUpdate=true;
   }
 
@@ -805,7 +816,7 @@ if(fx&&!matchMedia('(prefers-contrast:more)').matches){
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.setSize(w,h,false);
     cam.aspect=w/h;cam.position.set(0,0,cam.aspect<1?8.2:8.6);cam.updateProjectionMatrix();
     uni.uScale.value=renderer.getPixelRatio()*h/(2*Math.tan(cam.fov*Math.PI/360));
-    uni.uLine.value=mobile?.5:.38;
+    uni.uLine.value=mobile?.5:.38;uni.uCap.value=7*renderer.getPixelRatio();
     if(!running)draw();
   }
 
@@ -860,6 +871,14 @@ if(fx&&!matchMedia('(prefers-contrast:more)').matches){
   }
   document.documentElement.classList.add('gl');
 })();
+</script>
+<dialog class="cert-dlg" id="cert-dlg" aria-label="Certificate"><img src="" alt=""><button type="button" aria-label="Close">&times;</button></dialog>
+<script>
+(function(){var d=document.getElementById('cert-dlg'),im=d.querySelector('img');
+document.querySelectorAll('.cert-zoom').forEach(function(b){var i=b.querySelector('img');if(!i){b.disabled=true;b.style.cursor='default';return}
+b.addEventListener('click',function(){var i=b.querySelector('img');if(!i)return;im.src=i.src;im.alt=i.alt;d.showModal()})});
+d.querySelector('button').addEventListener('click',function(){d.close()});
+d.addEventListener('click',function(e){if(e.target===d)d.close()});})();
 </script>
 </body>
 </html>
