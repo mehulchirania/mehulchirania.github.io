@@ -250,8 +250,11 @@ section{padding:0}
 .cert-dlg img{display:block;max-width:min(92vw,1100px);max-height:calc(90vh - 2px);width:auto;height:auto;border-radius:19px}
 .cert-dlg button{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--glass-border);background:#1c1d20;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
 @media (max-width:600px){.cert-dlg button{top:8px;right:8px}}
+.cert-dlg button{transition:background .2s var(--ease),transform var(--press)}
+.cert-dlg button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.cert-dlg button:hover{background:#2a2b2f}}
 @media (prefers-reduced-motion:reduce){.cert-dlg{transition:opacity .15s}}
-.verify{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-style:normal;font-size:13px;font-weight:510;color:var(--accent-fg)}
+.verify{transition:transform var(--press);display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-style:normal;font-size:13px;font-weight:510;color:var(--accent-fg)}
 .verify .ic{width:13px;height:13px}
 .edu{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--text)}
 .edu .ic{color:var(--muted)}
@@ -337,7 +340,9 @@ footer .soc a:hover{color:var(--ink)}
 
 @media (max-width:900px){
   .links{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-  .links.open{display:flex}
+  .links{opacity:0;transform:translateY(-8px);transition:opacity .16s var(--ease),transform .16s var(--ease),display .16s allow-discrete}
+  .links.open{display:flex;opacity:1;transform:none;transition-duration:.2s}
+  @starting-style{.links.open{opacity:0;transform:translateY(-8px)}}
   .links a{padding:14px 8px;font-size:17px}
   .menu-btn{display:grid}
   .proof{grid-template-columns:1fr;gap:12px}
@@ -375,7 +380,7 @@ footer .soc a:hover{color:var(--ink)}
   .card:hover,.cert:has(.cert-link):hover,.card::after{transform:none}
   .proof .spark .bar{animation:none!important;transform:scaleY(var(--h))}.proof .spark .ln{animation:none!important;stroke-dashoffset:0}.proof .spark .ar{opacity:.14}.proof .spark .hd{animation:none!important;opacity:1}
   .tl::after{transition:none}
-  .card:active,.js .card.reveal.in:active,.btn:active,.cert:active,.visit:active,.links a:active,.menu-btn:active,.mail:active,footer .soc a:active{transform:none}
+  .card:active,.js .card.reveal.in:active,.btn:active,.cert:active,.visit:active,.links a:active,.menu-btn:active,.mail:active,footer .soc a:active,.verify:active,.cert-dlg button:active{transform:none}
   .hero-inner,.cue,.hero-bg,.hero-gl{animation:none}
 }
 @media (prefers-reduced-transparency:reduce){
@@ -596,7 +601,7 @@ footer .soc a:hover{color:var(--ink)}
     </header>
     <ol class="tl">
       <li class="reveal">
-        <div class="when">Mar 2026 – Oct 2026</div>
+        <div class="when">Mar 2026 –  Current</div>
         <div>
           <h3><span class="co">Knowledgeforce</span>Senior Data Engineer <span>· client: Nike</span></h3>
           <ul>
