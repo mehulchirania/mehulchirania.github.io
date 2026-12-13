@@ -5,7 +5,7 @@ const sites = [
   ['studio.jpg', 'https://www.studioenvelope.com'],
   ['mindpower.png', 'https://mindpowersolutions.in'],
   ['intuition.png', 'https://intuition-pied.vercel.app'],
-  ['golchha.png', 'https://golchhashree.vercel.app'],
+  ['golchha.png', 'https://golchhashree.com'],
 ];
 
 const browser = await chromium.launch();
