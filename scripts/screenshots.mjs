@@ -4,7 +4,7 @@ const sites = [
   ['hotel.jpg', 'https://hotelroyalfort.in'],
   ['studio.jpg', 'https://www.studioenvelope.com'],
   ['mindpower.png', 'https://mindpowersolutions.in'],
-  ['intuition.png', 'https://intuition-pied.vercel.app'],
+  ['shubham.jpg', 'https://shubhamshyam.in'],
   ['golchha.png', 'https://golchhashree.com'],
 ];
 
