@@ -6,6 +6,7 @@ const sites = [
   ['mindpower.png', 'https://mindpowersolutions.in'],
   ['shubham.jpg', 'https://shubhamshyam.in'],
   ['golchha.png', 'https://golchhashree.com'],
+  ['sve.jpg', 'https://svecastings.com'],
 ];
 
 const browser = await chromium.launch();
