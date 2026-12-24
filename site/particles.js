@@ -26,7 +26,7 @@ export default function particles(root){
     return[cx+q[0]*w/2,cy+q[1]*h/2,cz+q[2]*d/2]};
   const SH={
     shell:make((i,t)=>{const y=1-t*2,q=Math.sqrt(1-y*y),a=i*2.39996,r=3*(.94+rnd()*.14);return[Math.cos(a)*q*r,y*r,Math.sin(a)*q*r,ramp(clamp(.5+y*.45+g()*.2))]}),
-    years:text(['8+'],4.7,420),six:text(['6'],3,480),
+    years:text(['8+'],4.7,420),six:text(['7'],3,480),
     /* US and Canada streams landing in one set of gold tables */
     case0:make(i=>{const ca=i%2,col=ca?TE:BL;if(rnd()<.55){const t=rnd(),x=-3+t*3.9,y=(ca?-1:1)*lerp(1.7,.35,smooth(.35,1,t)),a=rnd()*6.28,r=.2*Math.sqrt(rnd());return[x,y+Math.sin(x*2.2)*.12+Math.cos(a)*r,Math.sin(a)*r,mix3(col,WH,rnd()*.3)]}
       const L=rnd()*4|0,q=box(1.95,(L-1.5)*.62,0,1.8,.4,1.8);return[...q,q[1]>0?BL:TE]}),

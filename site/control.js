@@ -97,7 +97,7 @@ function heroControl(){
   board.addEventListener('pointerdown',()=>{if(!RM)big.forEach((e,i)=>to(e,goal[i],3+(i*3)%4,110,(i%8)*45))});
 
   /* tech buttons spell their name on the board */
-  const LINES=['Senior Data Engineer','Six live websites','Databricks certified','Eight years of data','Snowflake certified'];let li=0,lt=0,hold=0;
+  const LINES=['Senior Data Engineer','Seven live websites','Databricks certified','Eight years of data','Snowflake certified'];let li=0,lt=0,hold=0;
   const light=i=>{bay.forEach((b,k)=>b.classList.toggle('on',k===i));msgBox.style.setProperty('--c',i<0?'#f3f5fb':TECH[i].c)};
   const pick=i=>{hold=4;lt=0;light(i);say(TECH[i].n)};
   bay.forEach((b,i)=>{b.onclick=()=>pick(i);let q;b.onpointerenter=e=>{if(e.pointerType==='mouse')q=setTimeout(()=>pick(i),110)};b.onpointerleave=()=>clearTimeout(q)});

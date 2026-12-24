@@ -3,16 +3,16 @@
 const VER=(document.currentScript.src.match(/\?.*/)||[''])[0];
 DIRS.morph=root=>{
   /* site ring */
-  const ring=$('.ring',root),inn=$('.ring-in',root),cap=$('.ringcap',root),N=SITES.length;
+  const ring=$('.ring',root),inn=$('.ring-in',root),cap=$('.ringcap',root),N=SITES.length,STEP=360/N;
   let ang=0,vel=0,face=-1,held=false,aim=null;
   drag(ring,d=>{held=true;aim=null;vel=d*.32;ang+=vel},()=>held=false);
-  ring.addEventListener('keydown',e=>{const k={ArrowLeft:1,ArrowRight:-1}[e.key];if(k){e.preventDefault();aim=Math.round((aim??ang)/60)*60+k*60}});
-  $$('a',ring).forEach((a,i)=>a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))aim=-i*60+360*Math.round((ang+i*60)/360)}));
+  ring.addEventListener('keydown',e=>{const k={ArrowLeft:1,ArrowRight:-1}[e.key];if(k){e.preventDefault();aim=Math.round((aim??ang)/STEP)*STEP+k*STEP}});
+  $$('a',ring).forEach((a,i)=>a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))aim=-i*STEP+360*Math.round((ang+i*STEP)/360)}));
   onView(ring,(r,dt)=>{
     if(aim!=null)ang=damp(ang,aim,6,dt);
     else if(!held){vel*=Math.exp(-2.5*dt);ang+=vel*dt*30;if(!RM&&!ring.matches(':hover'))ang-=dt*9}
     inn.style.setProperty('--a',ang.toFixed(2)+'deg');
-    const f=((Math.round(-ang/60)%N)+N)%N;
+    const f=((Math.round(-ang/STEP)%N)+N)%N;
     if(f!==face){face=f;$('b',cap).textContent=SITES[f].n;$('span',cap).textContent=SITES[f].d+' · '+dom(SITES[f]);$$('a',ring).forEach((a,i)=>a.classList.toggle('front',i===f))}
   });
 

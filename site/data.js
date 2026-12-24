@@ -35,6 +35,7 @@ const CASES=[
   g:['Snowflake','Azure','Delta Lake','Product ownership']}];
 
 const SITES=[
+ {n:'GR Jewellers',i:'grjewellers.jpg',u:'https://grjewellers.in',d:'Jewellers in Ballari, internal billing portal live too'},
  {n:'SVE Castings',i:'sve.jpg',u:'https://svecastings.com',d:'Alloy steel foundry, Ballari'},
  {n:'Hotel Royal Fort',i:'hotel.jpg',u:'https://hotelroyalfort.in',d:'3-star hotel, Ballari'},
  {n:'Studio Envelope',i:'studio.jpg',u:'https://www.studioenvelope.com',d:'Architecture and interiors, Bengaluru'},

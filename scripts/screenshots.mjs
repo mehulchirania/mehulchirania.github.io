@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 
 const sites = [
+  ['grjewellers.jpg', 'https://grjewellers.in', 4000], // the hero necklace draws late
   ['hotel.jpg', 'https://hotelroyalfort.in'],
   ['studio.jpg', 'https://www.studioenvelope.com'],
   ['mindpower.png', 'https://mindpowersolutions.in'],
@@ -11,10 +12,10 @@ const sites = [
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-for (const [file, url] of sites) {
+for (const [file, url, wait = 1500] of sites) {
   try {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(wait);
     // close cookie banners (always the refusing button) and hide the scrollbar
     const no = page.getByRole('button', { name: /^(decline|reject)( all)?$/i }).first();
     if (await no.isVisible()) await no.click();

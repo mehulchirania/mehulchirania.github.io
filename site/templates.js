@@ -40,7 +40,7 @@ morph(){
   const stopSec=(shape,html,o={})=>`<section class="stop ${o.c||''}" data-shape="${shape}" data-side="${o.side??1}" ${o.sec?`id="${o.sec}"`:''} ${o.hi!=null?`data-hi="${o.hi}"`:''}><div class="wide"><div class="panel rise">${html}</div></div></section>`;
   return `<div class="mgl" aria-hidden="true"></div>`+
    stopSec('years',`<h2>Eight years of enterprise data systems</h2><p>Retail, healthcare, insurance and finance, on Databricks, Snowflake, AWS and Azure.</p>`,{side:1,sec:'overview'})+
-   stopSec('six',`<h2>Six business websites, launched solo</h2><p>Each one taken from first brief to live domain.</p>`,{side:-1})+
+   stopSec('six',`<h2>Seven business websites, launched solo</h2><p>Each one taken from first brief to live domain.</p>`,{side:-1})+
    CASES.map((c,i)=>stopSec('case'+i,`<p class="kick">${c.k}</p><h2>${c.t}</h2>${pbo(c)}${tags(c)}`,{side:i%2?-1:1,sec:i?'':'work',c:'case'})).join('')+
    `<section class="stop ringsec" data-shape="wave" data-side="0" id="sites"><div class="wide">${H('Live websites','Drag to spin. Select one to open it, or <a class="all" href="/work/">see all websites</a>.')}
      <div class="ring" tabindex="0" role="group" aria-label="Website carousel, use left and right arrow keys"><div class="ring-in">${SITES.map((s,i)=>`<a href="${s.u}" target="_blank" rel="noopener" style="--i:${i}">${shot(s)}</a>`).join('')}</div></div>
@@ -52,7 +52,7 @@ morph(){
 },
 stack(){
   const thumb=i=>`<img class="mini" src="/assets/${SITES[i].i}" alt="">`,lg=i=>`<span class="minilogo">${ico(TECH[i])}</span>`;
-  const say=['Eight','years','of','data','systems',lg(0),lg(1),lg(4),'for','retail,','healthcare,','insurance','and','finance.','Six','business','websites',thumb(0),thumb(1),thumb(2),'designed,','built','and','launched','solo.'];
+  const say=['Eight','years','of','data','systems',lg(0),lg(1),lg(4),'for','retail,','healthcare,','insurance','and','finance.','Seven','business','websites',thumb(0),thumb(1),thumb(2),'designed,','built','and','launched','solo.'];
   return `<section class="litsec" id="overview"><div class="pin"><p class="say">${say.map(w=>`<span>${w}</span>`).join(' ')}</p></div></section>
    <section class="wide deck" id="work">${H('Data and platform work')}${CASES.map((c,i)=>`<div class="slot"><article class="slab s${i}" style="--i:${i}"><div class="txt"><p class="kick">${c.k}</p><h3>${c.t}</h3>${pbo(c)}${tags(c)}</div><div class="pic">${diagram(i)}</div></article></div>`).join('')}</section>
    <section class="flow" id="sites"><div class="glow">${SITES.map(s=>`<i style="background-image:url(/assets/${s.i})"></i>`).join('')}</div><div class="wide">${H('Live websites')}</div>
@@ -73,12 +73,12 @@ control(){
      <div class="tl yrs"><div class="cells" aria-hidden="true">${Array.from({length:96},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><p><b>8+</b> years in data engineering</p></div>
      <div class="tl clock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/>${Array.from({length:60},(_,i)=>`<line x1="60" y1="9" x2="60" y2="${i%5?12:17}" transform="rotate(${i*6} 60 60)"/>`).join('')}<path class="hh" d="M60 60V34"/><path class="mm" d="M60 60V20"/><path class="ss" d="M60 68V16"/></svg><p><b class="now"></b>in Bengaluru</p></div>
      <div class="tl code"><pre><code></code><i class="caret"></i></pre></div>
-     <div class="tl live">${SITES.map((s,i)=>shot(s,`style="--i:${i}"`)).join('')}<p><b>6</b> live business websites</p></div>
+     <div class="tl live">${SITES.map((s,i)=>shot(s,`style="--i:${i}"`)).join('')}<p><b>${SITES.length}</b> live business websites</p></div>
     </div></section>
    <section class="wide" id="work">${H('Data and platform work')}
     <div class="console"><div class="runs" role="tablist" aria-label="Case studies">${CASES.map((c,i)=>`<button type="button" role="tab" id="r${i}" aria-controls="view"><b>${c.t}</b><span>${c.k}</span><i></i></button>`).join('')}</div><div class="view" id="view" role="tabpanel"></div></div></section>
    <section class="wallsec" id="sites"><div class="wide"><div class="wl">${H('Live websites')}<ul class="names">${SITES.map((s,i)=>`<li><a href="${s.u}" target="_blank" rel="noopener" data-i="${i}"><b>${s.n}</b><span>${s.d}</span></a></li>`).join('')}</ul></div></div>
-    <div class="wall" aria-hidden="true"><div class="plane">${[[0,1,2],[3,4,5],[2,5,0]].map((c,k)=>`<div class="col c${k}"><div>${[...c,...c].map(i=>`<span data-i="${i}">${shot(SITES[i])}</span>`).join('')}</div></div>`).join('')}</div></div></section>
+    <div class="wall" aria-hidden="true"><div class="plane">${[[0,1,2],[3,4,5],[6,0,3]].map((c,k)=>`<div class="col c${k}"><div>${[...c,...c].map(i=>`<span data-i="${i}">${shot(SITES[i])}</span>`).join('')}</div></div>`).join('')}</div></div></section>
    <section class="wide" id="experience">${H('Experience')}<div class="git"><svg aria-hidden="true"></svg>${JOBS.map(j=>`<article class="rise"><p class="kick">${j.w}</p><h3>${j.c}</h3><p class="role">${j.r}</p><ul class="pts">${j.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div></section>
    <section class="wide kbsec" id="skills">${H('Skills','Press a key.')}<div class="kbwrap"><p class="lcd"><b></b><span></span></p><div class="tilt"><div class="kb">${TECH.map(t=>`<button type="button" class="key" style="--c:${t.c}" aria-label="${t.n}, ${t.k}">${ico(t)}</button>`).join('')}</div></div></div></section>
    <section class="wide" id="certs">${H('Certifications')}<div class="certrow scan">${CERTS.map(certCard).join('')}<i class="beamx" aria-hidden="true"></i></div><p class="edu">${EDU}</p></section>
@@ -112,7 +112,7 @@ stack(){
     <div class="pack" role="group" aria-label="Cards about Mehul">
       <article class="pc p-photo" data-bg="#2549e8"><img src="/assets/profile.jpg" alt="Portrait of Mehul Chirania" width="480" height="480" fetchpriority="high" draggable="false"></article>
       <article class="pc p-data" data-bg="#5b3fd6"><b>Data platforms</b>${diagram(0)}</article>
-      <article class="pc p-web" data-bg="#0c6f69"><b>Six live websites</b><div>${[0,2,5].map(i=>`<img src="/assets/${SITES[i].i}" alt="${SITES[i].n} homepage" width="1280" height="800" draggable="false">`).join('')}</div></article>
+      <article class="pc p-web" data-bg="#0c6f69"><b>Seven live websites</b><div>${[0,1,3].map(i=>`<img src="/assets/${SITES[i].i}" alt="${SITES[i].n} homepage" width="1280" height="800" draggable="false">`).join('')}</div></article>
       <article class="pc p-cert" data-bg="#c23a22"><b>Five certifications</b><ul>${[0,1,5,12,11].map(i=>`<li>${ico(TECH[i])}${['Databricks','Snowflake','Azure','Neo4j','MarkLogic'][[0,1,5,12,11].indexOf(i)]}</li>`).join('')}</ul></article>
     </div></div>
   <div class="sh-foot"><p>Senior Data Engineer<br>Bengaluru</p><div><button type="button" class="btn ghost pnext">Next card</button><a class="btn" href="#work">See the work</a></div></div>
