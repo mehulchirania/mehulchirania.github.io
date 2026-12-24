@@ -42,7 +42,7 @@ morph(){
    stopSec('years',`<h2>Eight years of enterprise data systems</h2><p>Retail, healthcare, insurance and finance, on Databricks, Snowflake, AWS and Azure.</p>`,{side:1,sec:'overview'})+
    stopSec('six',`<h2>Six business websites, launched solo</h2><p>Each one taken from first brief to live domain.</p>`,{side:-1})+
    CASES.map((c,i)=>stopSec('case'+i,`<p class="kick">${c.k}</p><h2>${c.t}</h2>${pbo(c)}${tags(c)}`,{side:i%2?-1:1,sec:i?'':'work',c:'case'})).join('')+
-   `<section class="stop ringsec" data-shape="wave" data-side="0" id="sites"><div class="wide">${H('Live websites','Drag to spin. Select one to open it.')}
+   `<section class="stop ringsec" data-shape="wave" data-side="0" id="sites"><div class="wide">${H('Live websites','Drag to spin. Select one to open it, or <a class="all" href="/work/">see all websites</a>.')}
      <div class="ring" tabindex="0" role="group" aria-label="Website carousel, use left and right arrow keys"><div class="ring-in">${SITES.map((s,i)=>`<a href="${s.u}" target="_blank" rel="noopener" style="--i:${i}">${shot(s)}</a>`).join('')}</div></div>
      <p class="ringcap"><b></b><span></span></p></div></section>`+
    JOBS.map((j,i)=>stopSec('helix',`<p class="kick">${j.w}</p><h2>${j.c}</h2><p class="role">${j.r}</p><ul class="pts">${j.l.map(x=>`<li>${x}</li>`).join('')}</ul>`,{side:1,sec:i?'':'experience',hi:i})).join('')+
