@@ -38,7 +38,7 @@ const page = ([id, name, path]) => {
 <title>${title}</title>
 <meta name="description" content="${DESC}">
 <link rel="canonical" href="${SITE}/">
-<meta property="og:type" content="website">
+${id === 'morph' ? `<meta name="google-site-verification" content="WG0VOe0argh8u1vcaKlBWE-NOUXiDzR1YBu_2OB6uZw" />\n` : ''}<meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${OG}">
 <meta property="og:url" content="${SITE}${path}">
