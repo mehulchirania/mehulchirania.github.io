@@ -16,9 +16,9 @@ for (const f of readdirSync(new URL('site/', root)).filter(f => /\.(js|css)$/.te
 const v = '?v=' + hash.digest('hex').slice(0, 8);
 
 const ctx = vm.createContext({ MAIL: person.email.replace('mailto:', '') });
-const { PAGES, tiles, CV, LI } = vm.runInContext(
+const { PAGES, HERO, CV, LI } = vm.runInContext(
   read('site/data.js') + read('site/templates.js') +
-  ';({PAGES,CV,LI,tiles:TECH.map((t,i)=>`<li class="tile" style="--t:${i}">${ico(t)}<span>${t.n}</span></li>`).join("")})', ctx);
+  ';({PAGES,HERO,CV,LI})', ctx);
 
 const NAV = [['work', 'Work'], ['sites', 'Websites'], ['experience', 'Experience'], ['skills', 'Skills'], ['certs', 'Certifications'], ['contact', 'Contact']];
 const DESIGNS = [['morph', 'Morph', '/', 'index.html'], ['stack', 'Stack', '/stack/', 'stack/index.html'], ['control', 'Control room', '/control/', 'control/index.html']];
@@ -56,7 +56,7 @@ ${ld}
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site/hero.css${v}">
 <link rel="stylesheet" href="/site/style.css${v}">
 <noscript><style>.say>span{--o:1}.jobs{display:block}.jobs article{opacity:1;transform:none;visibility:visible;margin-bottom:40px}.roll,.litsec{height:auto}.pin{position:static;height:auto}</style></noscript>
@@ -71,18 +71,7 @@ ${ld}
   <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></button></div>
 </div></header>
 
-<section class="hero" id="top" aria-labelledby="name">
-  <div class="hero-gl" id="hero-gl" aria-hidden="true"></div>
-  <div class="hero-vig" aria-hidden="true"></div>
-  <div class="hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="spot"></i></div>
-  <div class="hero-inner">
-    <img class="avatar" src="/assets/profile.jpg" alt="Portrait of Mehul Chirania" width="480" height="480" fetchpriority="high">
-    <h1 id="name">Mehul Chirania</h1>
-    <p class="designation"><span>Senior Data Engineer</span><span>Bengaluru</span></p>
-  </div>
-  <div class="marquee" role="group" aria-label="Technologies I work with"><ul class="tech-list">${tiles}</ul></div>
-  <i class="cue" aria-hidden="true"></i>
-</section>
+${HERO[id]()}
 
 <main id="${id}" class="dir">${PAGES[id]()}</main>
 
@@ -94,8 +83,7 @@ ${ld}
 <script src="/site/templates.js${v}"></script>
 <script src="/site/app.js${v}"></script>
 <script src="/site/${id}.js${v}"></script>
-<script type="module" src="/site/hero.js${v}"></script>
-</body>
+${id === 'morph' ? `<script type="module" src="/site/hero.js${v}"></script>\n` : ''}</body>
 </html>
 `;
 };

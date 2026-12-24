@@ -85,3 +85,45 @@ control(){
    <section class="wide" id="contact">${H('Contact')}<div class="term"><div class="out" role="log"></div><form><label for="cmd">mehul</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type email, linkedin, github or cv"></form><div class="chips">${['email','linkedin','github','cv'].map(x=>`<button type="button">${x}</button>`).join('')}</div></div></section>`;
 }
 };
+
+/* One hero per design. Morph keeps the particle network. */
+const PHOTO='αβγ'; /* three board tiles that together show the portrait */
+const face=c=>{const k=c?PHOTO.indexOf(c):-1;return k<0?`<u>${c===' '?'':c}</u>`:`<u class="ph p${k}"></u>`};
+const flap=c=>`<span class="fl" data-c="${c}"><i class="t">${face(c)}</i><i class="b">${face(c)}</i><i class="ft"><u></u></i><i class="fb"><u></u></i></span>`;
+const flaps=s=>[...s].map(flap).join('');
+const HERO={
+morph(){return `<section class="hero" id="top" aria-labelledby="name">
+  <div class="hero-gl" id="hero-gl" aria-hidden="true"></div>
+  <div class="hero-vig" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="spot"></i></div>
+  <div class="hero-inner">
+    <img class="avatar" src="/assets/profile.jpg" alt="Portrait of Mehul Chirania" width="480" height="480" fetchpriority="high">
+    <h1 id="name">Mehul Chirania</h1>
+    <p class="designation"><span>Senior Data Engineer</span><span>Bengaluru</span></p>
+  </div>
+  <div class="marquee" role="group" aria-label="Technologies I work with"><ul class="tech-list">${TECH.map((t,i)=>`<li class="tile" style="--t:${i}">${ico(t)}<span>${t.n}</span></li>`).join('')}</ul></div>
+  <i class="cue" aria-hidden="true"></i>
+</section>`},
+stack(){
+  const word=(w,k)=>`<span class="ln${k}" aria-hidden="true">${[...w].map((c,i)=>`<i style="--i:${i+k*4}">${c}</i>`).join('')}</span>`;
+  const band=TECH.map(t=>`<li>${ico(t)}${t.n}</li>`).join('');
+  return `<div id="top"></div><section class="sh" aria-labelledby="name"><div class="sh-in">
+  <div class="sh-main"><h1 id="name" aria-label="Mehul Chirania">${word('Mehul',0)}${word('Chirania',1)}</h1>
+    <div class="pack" role="group" aria-label="Cards about Mehul">
+      <article class="pc p-photo" data-bg="#2549e8"><img src="/assets/profile.jpg" alt="Portrait of Mehul Chirania" width="480" height="480" fetchpriority="high" draggable="false"></article>
+      <article class="pc p-data" data-bg="#5b3fd6"><b>Data platforms</b>${diagram(0)}</article>
+      <article class="pc p-web" data-bg="#0c6f69"><b>Six live websites</b><div>${[0,2,5].map(i=>`<img src="/assets/${SITES[i].i}" alt="${SITES[i].n} homepage" width="1280" height="800" draggable="false">`).join('')}</div></article>
+      <article class="pc p-cert" data-bg="#c23a22"><b>Five certifications</b><ul>${[0,1,5,12,11].map(i=>`<li>${ico(TECH[i])}${['Databricks','Snowflake','Azure','Neo4j','MarkLogic'][[0,1,5,12,11].indexOf(i)]}</li>`).join('')}</ul></article>
+    </div></div>
+  <div class="sh-foot"><p>Senior Data Engineer<br>Bengaluru</p><div><button type="button" class="btn ghost pnext">Next card</button><a class="btn" href="#work">See the work</a></div></div>
+  <div class="band" role="group" aria-label="Technologies I work with"><ul>${band}</ul><ul aria-hidden="true">${band}</ul></div>
+</div></section>`},
+control(){return `<section class="ch" id="top" aria-labelledby="name">
+  <h1 id="name" class="sr">Mehul Chirania</h1><p class="sr">Senior Data Engineer, Bengaluru</p>
+  <div class="ch-in"><div class="board" aria-hidden="true">
+    <div class="big">${flaps('MEHUL'+PHOTO+'CHIRANIA')}</div>
+    <div class="small"><div class="msg">${flaps('SENIOR DATA ENGINEER')}</div><div class="clk"><div class="time">${flaps('00:00:00')}</div><span class="zone">Bengaluru</span></div></div>
+  </div>
+  <div class="bay" role="group" aria-label="Technologies I work with">${TECH.map((t,i)=>`<button type="button" style="--c:${t.c};--i:${i}" aria-label="${t.n}">${ico(t)}<i></i></button>`).join('')}</div></div>
+</section>`}
+};

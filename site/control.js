@@ -65,3 +65,51 @@ DIRS.control=root=>{
   $('form',tm).onsubmit=e=>{e.preventDefault();exec(inp.value);inp.value=''};
   $$('.chips button',tm).forEach(b=>b.onclick=()=>exec(b.textContent));
 };
+
+/* Hero: a split-flap board. Each tile is two halves plus a falling flap. */
+function heroControl(){
+  const ch=$('.ch'),board=$('.board',ch),big=$$('.big .fl',ch),msg=$$('.msg .fl',ch),time=$$('.time .fl',ch),bay=$$('.bay button',ch),msgBox=$('.msg',ch);
+  const AZ='ABCDEFGHIKLMNOPRSTUVWY',rnd=()=>AZ[Math.random()*AZ.length|0];
+  const put=(half,c)=>{half.innerHTML=face(c)};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  [...big,...msg,...time].forEach(e=>{e._h=[...e.children];e._c=e.dataset.c;e._id=0});
+  const still=(e,c)=>{const[t,b]=e._h;put(t,c);put(b,c);e._c=c};
+  async function step(e,c,ms){
+    const[t,b,ft,fb]=e._h,was=e._c;e._c=c;put(ft,was);put(fb,c);put(b,was);put(t,c);
+    ft.style.visibility='visible';fb.style.visibility='hidden';
+    await ft.animate([{transform:'rotateX(0)'},{transform:'rotateX(-90deg)'}],{duration:ms*.5,easing:'ease-in'}).finished;
+    ft.style.visibility='hidden';fb.style.visibility='visible';
+    await fb.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],{duration:ms*.5,easing:'cubic-bezier(.2,.8,.4,1.15)'}).finished;
+    put(b,c);fb.style.visibility='hidden';
+  }
+  /* flick through a few letters, then land; a newer call takes over cleanly */
+  async function to(e,c,n,ms,delay=0){
+    const id=++e._id;if(RM)return still(e,c);
+    await wait(delay);while(e._busy)await wait(16);if(id!==e._id)return;e._busy=true;
+    for(let k=0;k<n&&id===e._id;k++)await step(e,rnd(),ms);
+    if(id===e._id&&e._c!==c)await step(e,c,ms*1.35);e._busy=false;
+  }
+  const say=s=>{const t=s.toUpperCase().padEnd(20).slice(0,20);msg.forEach((e,i)=>{if(e._c!==t[i]||e._busy)to(e,t[i],1+(i%3),90,i*22)})};
+  const goal=[...'MEHUL'+PHOTO+'CHIRANIA'];
+  if(!RM){[...big,...msg].forEach(e=>still(e,' '));big.forEach((e,i)=>to(e,goal[i],3+(i*5)%4,130,150+(i%8)*70+(i>7?180:0)));setTimeout(()=>say('Senior Data Engineer'),700)}
+  ch.classList.add('go');
+  big.forEach((e,i)=>e.addEventListener('pointerenter',v=>{if(v.pointerType==='mouse'&&!e._busy&&!RM)to(e,goal[i],2,120)}));
+  board.addEventListener('pointerdown',()=>{if(!RM)big.forEach((e,i)=>to(e,goal[i],3+(i*3)%4,110,(i%8)*45))});
+
+  /* tech buttons spell their name on the board */
+  const LINES=['Senior Data Engineer','Six live websites','Databricks certified','Eight years of data','Snowflake certified'];let li=0,lt=0,hold=0;
+  const light=i=>{bay.forEach((b,k)=>b.classList.toggle('on',k===i));msgBox.style.setProperty('--c',i<0?'#f3f5fb':TECH[i].c)};
+  const pick=i=>{hold=4;lt=0;light(i);say(TECH[i].n)};
+  bay.forEach((b,i)=>{b.onclick=()=>pick(i);let q;b.onpointerenter=e=>{if(e.pointerType==='mouse')q=setTimeout(()=>pick(i),110)};b.onpointerleave=()=>clearTimeout(q)});
+
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  let sec='',tx=0,ty=0,rx=0,ry=0;
+  ch.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;ch.style.setProperty('--x',e.clientX+'px');ch.style.setProperty('--y',e.clientY-ch.getBoundingClientRect().top+'px');tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  onView(ch,(r,dt)=>{
+    const s=fmt.format(new Date());if(s!==sec){sec=s;[...s].forEach((c,i)=>{const e=time[i];if(e._c!==c&&!e._busy)to(e,c,0,190)})}
+    if(!RM){rx=damp(rx,-ty*7,4,dt);ry=damp(ry,tx*9,4,dt);const p=clamp(-r.top/r.height);board.style.transform=`rotateX(${(rx+p*38).toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(${(-p*50).toFixed(1)}px)`;
+      if(hold>0){hold-=dt;if(hold<=0){light(-1);lt=9}}
+      else if((lt+=dt)>5.5){lt=0;li=(li+1)%LINES.length;say(LINES[li])}}
+  });
+}
+document.addEventListener('DOMContentLoaded',heroControl);

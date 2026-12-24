@@ -69,3 +69,38 @@ function physics(pit){
   onView(pit,(r,dt)=>{acc+=dt;let k=0;while(acc>1/60&&k++<4){Engine.update(eng,1000/60);acc-=1/60}
     bs.forEach(b=>{if(b.position.y>Hh+200||b.position.x<-150||b.position.x>W+150){Body.setPosition(b,{x:W/2,y:-80});Body.setVelocity(b,{x:0,y:0})}});paint()});
 }
+
+/* Hero: heavy letters, a deck to flick through, and the whole screen shrinks back like the first card */
+function heroStack(){
+  const sh=$('.sh'),box=$('.sh-in',sh),ls=$$('h1 i',sh),pack=$('.pack',sh),cards=$$('.pc',pack),n=cards.length;
+  let order=cards.map((_,i)=>i),busy=false,auto=true,tm=0,mx=-1e4,my=-1e4,born=performance.now();
+  $$('svg.dia',sh).forEach(x=>svgIO.observe(x));
+  const POSE=[[0,0,-4],[16,-6,5],[-14,-14,-11],[22,-20,13]];
+  function place(){order.forEach((c,k)=>{const e=cards[c],p=POSE[k];e.style.zIndex=n-k;e.style.transform=`translate(${p[0]}px,${p[1]}px) rotate(${p[2]}deg) scale(${1-k*.03})`;e.classList.toggle('top',!k)});box.style.background=cards[order[0]].dataset.bg}
+  function next(dir=1){if(busy)return;busy=true;tm=0;const e=cards[order[0]];
+    order.push(order.shift());
+    if(RM){place();busy=false;return}
+    e.style.transform=`translate(${dir*125}%,-6%) rotate(${dir*24}deg)`;box.style.background=cards[order[0]].dataset.bg;
+    order.slice(0,-1).forEach((c,k)=>{const p=POSE[k];cards[c].style.transform=`translate(${p[0]}px,${p[1]}px) rotate(${p[2]}deg) scale(${1-k*.03})`;cards[c].style.zIndex=n-k});e.style.zIndex=n+1;
+    setTimeout(()=>{place();busy=false},330)}
+  place();
+  let sx=null,sy=0,dx=0;
+  pack.addEventListener('pointerdown',e=>{if(busy)return;auto=false;sx=e.clientX;sy=e.clientY;dx=0;cards[order[0]].classList.add('drag')});
+  addEventListener('pointermove',e=>{mx=e.pointerType==='mouse'?e.clientX:-1e4;my=e.clientY;if(sx===null)return;dx=e.clientX-sx;cards[order[0]].style.transform=`translate(${dx}px,${(e.clientY-sy)*(e.pointerType==='touch'?0:.6)}px) rotate(${-4+dx*.07}deg)`},{passive:true});
+  const up=()=>{if(sx===null)return;sx=null;cards[order[0]].classList.remove('drag');Math.abs(dx)>70?next(Math.sign(dx)):place()};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  $('.pnext',sh).onclick=()=>{auto=false;next()};
+  const wt=ls.map(()=>800);
+  onView($('#top'),()=>{});
+  tasks.push({el:sh,on:true,fn(r,dt,t){
+    const p=clamp(scrollY/innerHeight,0,1.2);sh.style.visibility=p>=1.2?'hidden':'';if(p>=1.2)return;
+    box.style.transform=p&&!RM?`scale(${(1-p*.12).toFixed(4)}) rotate(${(-p*2).toFixed(3)}deg)`:'';box.style.borderRadius=p?`${Math.min(48,p*160)}px`:'';box.style.filter=p?`brightness(${(1-p*.5).toFixed(3)})`:'';
+    if(RM||p>.9)return;
+    const age=performance.now()-born;
+    const rs=ls.map(l=>l.getBoundingClientRect()); /* read first, then write, so letters never force extra layout */
+    ls.forEach((l,i)=>{const b=rs[i],near=smooth(innerWidth*.17,0,Math.hypot(mx-b.left-b.width/2,my-b.top-b.height/2)),wave=Math.sin(t*1.3-i*.5)*40;
+      wt[i]=damp(wt[i],age<900?800:820+wave-near*430,9,dt);l.style.fontWeight=Math.round(wt[i])});
+    if(auto&&!pack.matches(':hover')&&!p){tm+=dt;if(tm>3.4)next(order[0]%2?-1:1)}
+  }});
+}
+document.addEventListener('DOMContentLoaded',heroStack);
