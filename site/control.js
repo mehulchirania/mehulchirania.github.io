@@ -59,7 +59,7 @@ DIRS.control=root=>{
   /* command line */
   const tm=$('.term',root),out=$('.out',tm),inp=$('input',tm);
   const line=(t,c='',href)=>{const p=document.createElement('p');p.className=c;if(href){const a=document.createElement('a');a.href=href;a.textContent=t;if(href.startsWith('http')){a.target='_blank';a.rel='noopener'}p.append(a)}else p.textContent=t;out.append(p);out.scrollTop=1e6};
-  const CMD={email:()=>line(MAIL,'big','mailto:'+MAIL),linkedin:()=>line('linkedin.com/in/mehul-chirania','big',LI),github:()=>line('github.com/mehulchirania','big',GH),cv:()=>line('Mehul_Chirania_CV.pdf','big',CV),clear:()=>out.replaceChildren()};
+  const CMD={email:()=>line(MAIL,'reply','mailto:'+MAIL),linkedin:()=>line('linkedin.com/in/mehul-chirania','reply',LI),github:()=>line('github.com/mehulchirania','reply',GH),cv:()=>line('Mehul_Chirania_CV.pdf','reply',CV),clear:()=>out.replaceChildren()};
   const exec=v=>{v=v.trim().toLowerCase();if(!v)return;line('> '+v,'you');Object.hasOwn(CMD,v)?CMD[v]():line('Try email, linkedin, github or cv.')};
   line('Hiring, or need a website built? Get in touch.');exec('email');
   $('form',tm).onsubmit=e=>{e.preventDefault();exec(inp.value);inp.value=''};
