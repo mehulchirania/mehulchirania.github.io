@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 
 const sites = [
-  ['grjewellers.jpg', 'https://grjewellers.in', 4000], // the hero necklace draws late
+  ['grjewellers.jpg', 'https://grjewellers.in', 22000], // the hero necklace drops in and swings before it settles
   ['hotel.jpg', 'https://hotelroyalfort.in'],
   ['studio.jpg', 'https://www.studioenvelope.com'],
   ['mindpower.png', 'https://mindpowersolutions.in'],
